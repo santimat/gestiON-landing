@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  /* Superficies */
+  --color-page: #f5f0e6; /* page background */
+  --color-panel: #fffcf6; /* cards and panels */
+
+  /* Texto */
+  --color-text: #1d3557; /* texts */
+  --color-text-quiet: #586271; /* quiet text */
+  --color-text-light: #1d3557bf; /* text light (75%) */
+  --color-on-accent: #ffffff; /* text on buttons */
+
+  /* Bordes y sombras */
+  --color-line: #d8d0c1; /* line and borders */
+  --color-shadow: #58627199; /* drop shadow (60%) */
+
+  /* Estados */
+  --color-accent: #b62435; /* accent */
+  --color-warning: #b8571e; /* warning */
+}
+
+@theme {
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plein", "Switzer", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Ocultamiento previo a las animaciones de GSAP (ver Layout.astro y src/scripts/animations.ts).
+ * Solo aplica si hay JS y el usuario no pidió reducir el movimiento; evita que el contenido
+ * se vea un instante y después "salte" al estado inicial de la animación.
+ */
+html.js-anim
+  :is(
+    [data-reveal],
+    [data-reveal-stagger] > *,
+    [data-hero-item],
+    [data-step-media],
+    [data-step-text] > *,
+    [data-pricing-card],
+    [data-mockup-stats] > *
+  ) {
+  visibility: hidden;
+}
+
+/* Scroll suave al navegar con los links internos (#funciones, #precios, ...),
+   salvo que el usuario haya pedido reducir el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

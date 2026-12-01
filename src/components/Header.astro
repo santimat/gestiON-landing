@@ -1,0 +1,128 @@
+---
+import logoOnDark from '@/assets/icons/logo-on-dark.svg';
+import logoOnLight from '@/assets/icons/logo-on-light.svg';
+import menuIcon from '@/assets/icons/menu.svg';
+
+const links = [
+  { label: 'Funciones', href: '#funciones' },
+  { label: 'Para tu negocio', href: '#para-tu-negocio' },
+  { label: 'Precios', href: '#precios' },
+  { label: 'Preguntas frecuentes', href: '#faq' },
+];
+---
+
+<header
+  id="site-header"
+  class="group fixed inset-x-0 top-0 z-50 border-b border-transparent"
+>
+  <!-- Fondo animado: crece desde el centro hasta cubrir todo el header al scrollear -->
+  <div
+    class="absolute inset-x-0 top-0 -bottom-px -z-10 scale-0 border-b border-line bg-page/92 opacity-0 shadow-[0_4px_20px_0_var(--color-shadow)] backdrop-blur-[12px] rounded-[44px] transition-[scale,opacity,border-radius] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-scrolled:scale-100 group-data-scrolled:rounded-none group-data-scrolled:opacity-100 group-data-menu-open:bg-page motion-reduce:transition-none"
+    aria-hidden="true"
+  ></div>
+  <nav
+    class="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3.5 lg:px-30 lg:py-5"
+    aria-label="Principal"
+  >
+    <a href="/" class="flex items-center gap-1.5" aria-label="GestiON, inicio">
+      <span class="relative h-[31px] w-[28.4px] shrink-0 lg:h-[45.6px] lg:w-[41.8px]">
+        <img
+          src={logoOnDark.src}
+          alt=""
+          class="absolute inset-0 size-full transition-opacity duration-200 group-data-scrolled:opacity-0"
+        />
+        <img
+          src={logoOnLight.src}
+          alt=""
+          class="absolute inset-0 size-full opacity-0 transition-opacity duration-200 group-data-scrolled:opacity-100"
+        />
+      </span>
+      <span
+        class="font-display text-[22px] font-bold text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:text-[32px]"
+      >
+        GestiON
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-3 text-[15px] font-medium lg:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="rounded-lg px-3 py-2 text-on-accent/85 transition-colors duration-200 hover:bg-on-accent/15 hover:text-on-accent group-data-scrolled:text-text-quiet group-data-scrolled:hover:bg-line/60 group-data-scrolled:hover:text-text"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-3.5">
+      <a
+        href="#precios"
+        class="rounded-lg bg-accent px-3.5 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 lg:px-5 lg:py-[11px] lg:text-[15px]"
+      >
+        Empezar gratis
+      </a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="size-[26px] cursor-pointer text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span
+          class="block size-full bg-current"
+          style={`mask: url(${menuIcon.src}) center / contain no-repeat; -webkit-mask: url(${menuIcon.src}) center / contain no-repeat;`}
+        ></span>
+      </button>
+    </div>
+  </nav>
+
+  <ul id="mobile-menu" class="hidden flex-col gap-1 px-5 pb-4 text-base font-medium lg:hidden" hidden>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} class="block rounded-lg px-2 py-2.5 text-text hover:bg-panel">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+  let menuOpen = false;
+
+  const update = () => {
+    header.toggleAttribute('data-scrolled', window.scrollY > 8 || menuOpen);
+  };
+
+  const setMenu = (open: boolean) => {
+    menuOpen = open;
+    menu.hidden = !open;
+    menu.classList.toggle('flex', open);
+    menu.classList.toggle('hidden', !open);
+    header.toggleAttribute('data-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    update();
+  };
+
+  toggle.addEventListener('click', () => setMenu(!menuOpen));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setMenu(false);
+  });
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+</script>

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '@/assets/img/hero-image.webp';
+---
+
+<section
+  data-hero
+  class="relative isolate flex min-h-dvh items-center justify-center overflow-hidden px-5 pt-32 pb-18 lg:px-30 lg:pt-[206px] lg:pb-30"
+>
+  <Image
+    src={heroImage}
+    alt=""
+    widths={[640, 1024, 1536]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    data-hero-bg
+    class="absolute inset-0 -z-10 size-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-black/45" aria-hidden="true"></div>
+
+  <div class="flex w-full max-w-[997px] flex-col items-center gap-7 text-center text-on-accent lg:gap-[50px]">
+    <h1 class="text-[32px] leading-[1.18] font-bold lg:text-[44px]">
+      <span class="block" data-hero-item>Dejá el cuaderno de ventas.</span>
+      <span class="block" data-hero-item>Gestioná tu comercio desde un solo lugar.</span>
+    </h1>
+    <p class="text-base leading-normal font-medium lg:text-lg" data-hero-item>
+      GestiON es el sistema de stock y ventas para comercios como el tuyo: registrá cada venta en segundos,
+      controlá tu stock con alertas automáticas y llevá la cuenta corriente de tus clientes sin un solo cuaderno.
+    </p>
+    <div class="flex w-full flex-col gap-3 lg:flex-row lg:justify-center lg:gap-4" data-hero-item>
+      <a
+        href="#precios"
+        class="rounded-lg bg-accent px-[26px] py-[15px] text-base font-bold text-on-accent shadow-[0_3px_11.2px_2px_var(--color-shadow)] transition-opacity hover:opacity-90"
+      >
+        Empezar ahora
+      </a>
+      <a
+        href="#como-funciona"
+        class="rounded-lg bg-panel px-[26px] py-[15px] text-base font-bold text-text transition-opacity hover:opacity-90 lg:bg-page"
+      >
+        Ver cómo funciona
+      </a>
+    </div>
+  </div>
+</section>

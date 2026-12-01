@@ -1,0 +1,293 @@
+---
+
+import logo from '@/assets/dashboard/logo.svg';
+import trophy from '@/assets/dashboard/trophy.svg';
+import trendingUp from '@/assets/dashboard/trending-up.svg';
+import moneyBadge from '@/assets/dashboard/money-badge.svg';
+import averageSale from '@/assets/dashboard/average-sale.svg';
+import lowStock from '@/assets/dashboard/low-stock.svg';
+import salesCurve from '@/assets/dashboard/sales-curve.svg';
+import guideLine from '@/assets/dashboard/guide-line.svg';
+import guideLineShort from '@/assets/dashboard/guide-line-short.svg';
+
+const DASH_WIDTH = 1440;
+const DASH_VISIBLE_HEIGHT = 616;
+
+const navItems = [
+  'Dashboard',
+  'Punto de Venta',
+  'Ventas',
+  'Productos',
+  'Categorías',
+  'Clientes',
+  'Cajeros',
+  'Comercios',
+];
+
+const statCards = [
+  { title: 'Ganancias', value: '$808.899,75', caption: 'Ganancias de la semana', icon: trendingUp, iconSize: 28 },
+  { title: 'Ventas realizadas', value: '120', caption: 'Ventas de la semana', icon: moneyBadge, iconSize: 28 },
+  { title: 'Venta promedio', value: '$7.500,30', caption: 'Valor promedio por venta', icon: averageSale, iconSize: 28 },
+  { title: 'Stock bajo', value: '7', caption: 'Productos a reponer', icon: lowStock, iconSize: 24 },
+];
+
+const salesAxis = [
+  { label: '360', top: 10 },
+  { label: '270', top: 77.5 },
+  { label: '180', top: 145 },
+  { label: '90', top: 212.5 },
+  { label: '0', top: 280 },
+];
+
+const salesDates = [
+  { label: '2026-11-06', left: 19.5 },
+  { label: '2026-11-07', left: 119.7 },
+  { label: '2026-11-08', left: 219.8 },
+  { label: '2026-11-09', left: 320 },
+  { label: '2026-11-10', left: 420.2 },
+  { label: '2026-11-12', left: 575.1 },
+];
+
+const topAxis = [
+  { label: '200', top: 8 },
+  { label: '150', top: 34 },
+  { label: '100', top: 60 },
+  { label: '50', top: 86 },
+  { label: '0', top: 112 },
+];
+
+const topProducts = [
+  { name: 'Alfajor triple', units: 184 },
+  { name: 'Agua saborizada 1,5L', units: 142 },
+  { name: 'Café molido 500g', units: 96 },
+  { name: 'Gaseosa cola 2,25L', units: 88 },
+  { name: 'Pan lactal', units: 71 },
+];
+
+// Barras del Top 5: 200 u. = 104 px de alto (de la guía 0 a la guía 200).
+const topBarScale = 104 / 200;
+---
+
+<section id="vista-sistema" class="bg-page px-5 pt-10 pb-25" aria-labelledby="vista-sistema-title">
+  <div
+    class="mx-auto flex max-w-[1392px] flex-col gap-8 overflow-hidden rounded-[32px] bg-text px-6 pt-10 lg:gap-[30px] lg:px-24 lg:pt-[70px]"
+  >
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10" data-reveal-stagger>
+      <h2
+        id="vista-sistema-title"
+        class="text-[32px] leading-[1.15] font-bold tracking-[-0.01em] text-on-accent sm:text-[40px] lg:text-[52px]"
+      >
+        <span class="block">Todo tu negocio,</span>
+        <span class="block">en una sola pantalla</span>
+      </h2>
+      <div class="flex flex-col items-start gap-6 lg:w-[460px] lg:shrink-0 lg:pt-[13px]">
+        <p class="text-base leading-normal font-medium text-on-accent/88 lg:text-lg">
+          Ventas del día, stock por reponer, clientes y cajeros, siempre al día y a un toque de distancia. Así se ve
+          GestiON por dentro.
+        </p>
+        <a
+          href="#precios"
+          class="rounded-full bg-page px-[30px] py-3.5 text-base font-semibold text-text shadow-[0_6px_18px_0_rgba(0,0,0,0.18)] transition-opacity hover:opacity-90"
+        >
+          Empezar ahora
+        </a>
+      </div>
+    </div>
+
+    <!-- Mockup del dashboard -->
+    <div
+      class="mx-auto w-full max-w-[1100px] rounded-t-[20px] bg-page p-2 pb-0 drop-shadow-[0_-6px_4px_var(--color-page)] sm:rounded-t-[28px] sm:p-3 sm:pb-0"
+      role="img"
+      aria-label="Vista previa del dashboard de GestiON con ganancias, ventas, stock bajo y productos más vendidos"
+      data-mockup
+    >
+      <div
+        id="dashboard-viewport"
+        class="relative overflow-hidden rounded-t-[12px] bg-page sm:rounded-t-[18px]"
+        style={`aspect-ratio: ${DASH_WIDTH} / ${DASH_VISIBLE_HEIGHT}; --dash-scale: 0.7472;`}
+        aria-hidden="true"
+      >
+        <div
+          class="absolute top-0 left-0 flex origin-top-left bg-page text-text"
+          style={`width: ${DASH_WIDTH}px; height: 900px; scale: var(--dash-scale);`}
+        >
+          <!-- Sidebar -->
+          <div class="relative h-full w-[250px] shrink-0">
+            <div class="absolute top-1.5 left-4 flex items-center gap-[11px]">
+              <img src={logo.src} width="42" height="45" alt="" class="mt-2" />
+              <span class="font-display text-[44px] font-bold">GestiON</span>
+            </div>
+            <ul class="absolute top-24 left-[15px] flex w-[206px] flex-col gap-[5px]">
+              {
+                navItems.map((item, i) => (
+                  <li
+                    class:list={[
+                      'flex h-[39px] items-center rounded-lg px-[11px] text-lg font-bold',
+                      i === 0 ? 'bg-page text-text shadow-[0_1px_8px_0_var(--color-shadow)]' : 'text-text-quiet',
+                    ]}
+                  >
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Contenido principal -->
+          <div class="relative h-full flex-1 rounded-l-2xl border border-line bg-page">
+            <p class="absolute top-[8.5px] left-[54.5px] text-2xl font-bold text-accent">Dashboard</p>
+            <p class="absolute top-[42.5px] left-[54.5px] text-base font-bold text-text-quiet">
+              Resumen general del negocio
+            </p>
+
+            <div
+              class="absolute top-[13.5px] right-[55.5px] flex h-[45px] items-center gap-1 rounded-2xl border border-line bg-page px-1 text-base font-bold shadow-[0_1px_8px_0_rgba(0,0,0,0.25)]"
+            >
+              <span class="px-4">Hoy</span>
+              <span class="rounded-lg bg-text px-[9px] py-[7px] text-on-accent">Semana</span>
+              <span class="px-4">Mes</span>
+            </div>
+
+            <!-- Tarjetas de estadísticas -->
+            <div class="absolute top-[89.5px] left-[54.5px] grid w-[1080px] grid-cols-4 gap-5" data-mockup-stats>
+              {
+                statCards.map((stat) => (
+                  <div class="relative h-[118px] rounded-2xl border border-line bg-page shadow-[0_1px_8px_0_var(--color-shadow)]">
+                    <p class="absolute top-[11px] left-[15px] text-lg font-semibold">{stat.title}</p>
+                    <img
+                      src={stat.icon.src}
+                      width={stat.iconSize}
+                      height={stat.iconSize}
+                      alt=""
+                      class="absolute top-[11px] right-[22px]"
+                    />
+                    <p class="absolute top-[49px] left-[15px] text-[32px] font-bold">{stat.value}</p>
+                    <p class="absolute top-[91px] left-[15px] text-sm font-medium">{stat.caption}</p>
+                  </div>
+                ))
+              }
+            </div>
+
+            <!-- Ventas en el tiempo -->
+            <div
+              class="absolute top-[235.5px] left-[54.5px] h-[427px] w-[701px] overflow-hidden rounded-2xl border border-line bg-page shadow-[0_1px_8px_0_var(--color-shadow)]"
+            >
+              <div class="absolute top-[19px] right-[23px] left-[23px] flex items-start justify-between">
+                <div class="flex flex-col gap-[9px]">
+                  <p class="text-lg font-bold">Ventas en el tiempo</p>
+                  <p class="text-sm font-medium">Cantidad de productos vendidos</p>
+                </div>
+                <span class="mt-[7px] rounded-full bg-text px-[15.5px] py-1.5 text-sm font-bold text-on-accent">Semana</span>
+              </div>
+              <div class="absolute top-[83px] right-[23px] left-[23px] h-[312px]">
+                {
+                  salesAxis.map((tick) => (
+                    <>
+                      <img
+                        src={guideLine.src}
+                        alt=""
+                        class="absolute left-[52px] h-px w-[601px]"
+                        style={`top: ${tick.top - 0.5}px`}
+                      />
+                      <p
+                        class="absolute right-[611px] text-xs font-medium"
+                        style={`top: ${tick.top - 8}px`}
+                      >
+                        {tick.label}
+                      </p>
+                    </>
+                  ))
+                }
+                {
+                  salesDates.map((date) => (
+                    <p class="absolute top-[296px] text-xs font-medium" style={`left: ${date.left}px`}>
+                      {date.label}
+                    </p>
+                  ))
+                }
+                <img
+                  src={salesCurve.src}
+                  alt=""
+                  class="absolute top-[13px] left-[51px] h-[268px] w-[603px] max-w-none"
+                />
+              </div>
+            </div>
+
+            <!-- Top 5 del mes -->
+            <div
+              class="absolute top-[235.5px] left-[775.5px] flex w-[359px] flex-col gap-3 rounded-2xl border border-line bg-page px-4 py-5 drop-shadow-[0_1px_4px_var(--color-shadow)]"
+            >
+              <div class="flex h-6 items-center gap-2.5">
+                <img src={trophy.src} width="20" height="20" alt="" />
+                <p class="text-lg font-bold">Top 5 del mes</p>
+              </div>
+              <div class="relative h-[140px]">
+                {
+                  topAxis.map((tick) => (
+                    <>
+                      <img
+                        src={guideLineShort.src}
+                        alt=""
+                        class="absolute left-[30px] h-px w-[295px]"
+                        style={`top: ${tick.top - 0.5}px`}
+                      />
+                      <p class="absolute right-[303px] text-xs" style={`top: ${tick.top - 8}px`}>
+                        {tick.label}
+                      </p>
+                    </>
+                  ))
+                }
+                {
+                  topProducts.map((product, i) => (
+                    <>
+                      <div
+                        class="absolute bottom-[28px] w-[30px] rounded-t-[5px] bg-text"
+                        style={`left: ${44.5 + i * 59}px; height: ${product.units * topBarScale}px`}
+                      />
+                      <p
+                        class="absolute top-[122px] w-[30px] text-center text-xs"
+                        style={`left: ${44.5 + i * 59}px`}
+                      >
+                        {i + 1}
+                      </p>
+                    </>
+                  ))
+                }
+              </div>
+              <ol class="flex flex-col gap-[3px]">
+                {
+                  topProducts.map((product, i) => (
+                    <li class="flex h-[37px] items-center gap-2 text-sm">
+                      <span class="flex size-[22px] items-center justify-center font-bold">{i + 1}</span>
+                      <span class="flex-1">{product.name}</span>
+                      <span>{product.units} u.</span>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const viewport = document.getElementById('dashboard-viewport');
+  if (viewport) {
+    const DASH_WIDTH = 1440;
+    const DASH_VISIBLE_HEIGHT = 616;
+    // En pantallas chicas no achicamos más que esto: se muestra un recorte
+    // legible del lado izquierdo del dashboard en vez de todo diminuto.
+    const MIN_SCALE = 0.42;
+    const update = () => {
+      const scale = Math.max(viewport.clientWidth / DASH_WIDTH, MIN_SCALE);
+      viewport.style.setProperty('--dash-scale', String(scale));
+      viewport.style.aspectRatio = 'auto';
+      viewport.style.height = `${DASH_VISIBLE_HEIGHT * scale}px`;
+    };
+    new ResizeObserver(update).observe(viewport);
+    update();
+  }
+</script>

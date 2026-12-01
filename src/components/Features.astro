@@ -1,0 +1,191 @@
+---
+import FeatureIntro from '@/components/features/FeatureIntro.astro';
+import iconSales from '@/assets/icons/feature-sales.svg';
+import iconStock from '@/assets/icons/feature-stock.svg';
+import iconPayments from '@/assets/icons/feature-payments.svg';
+import iconCustomers from '@/assets/icons/feature-customers.svg';
+import iconStats from '@/assets/icons/feature-stats.svg';
+import iconCashiers from '@/assets/icons/feature-cashiers.svg';
+
+const saleItems = [
+  { name: 'Cuaderno A4 rayado × 2', price: '$5.800' },
+  { name: 'Lapicera azul × 3', price: '$2.100' },
+  { name: 'Resma A4 75 g × 1', price: '$9.500' },
+];
+
+const paymentMethods = [
+  { label: 'Efectivo −10%', active: true },
+  { label: 'Tarjeta', active: false },
+  { label: 'Transferencia', active: false },
+];
+
+const stockRows = [
+  { name: 'Resma A4', qty: '3 u.', status: 'Bajo stock', pill: 'bg-warning text-on-accent' },
+  { name: 'Cuaderno A5', qty: '24 u.', status: 'OK', pill: 'border border-line text-text' },
+  { name: 'Plasticola', qty: '0 u.', status: 'Sin stock', pill: 'bg-accent text-on-accent' },
+];
+
+const weekBars = [
+  { day: 'L', height: 30 },
+  { day: 'M', height: 42 },
+  { day: 'M', height: 36 },
+  { day: 'J', height: 52 },
+  { day: 'V', height: 64, highlight: true },
+  { day: 'S', height: 46 },
+  { day: 'D', height: 22 },
+];
+
+const card = 'rounded-2xl border border-line bg-page p-[22px] shadow-[0_1px_8px_0_var(--color-shadow)]';
+const mock = 'rounded-xl border border-line bg-page p-4';
+const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap';
+---
+
+<section
+  id="funciones"
+  class="flex scroll-mt-20 flex-col items-center gap-10 bg-page px-5 py-16 lg:gap-14 lg:px-30 lg:py-24"
+  aria-labelledby="funciones-title"
+>
+  <h2 id="funciones-title" class="text-center text-[26px] font-bold text-text lg:text-[32px]" data-reveal>
+    Todo lo que tu comercio necesita, en un solo sistema
+  </h2>
+
+  <div class="grid w-full max-w-[1200px] gap-4 lg:grid-cols-4 lg:gap-6" data-reveal-stagger>
+    <!-- Ventas rápidas -->
+    <article class:list={[card, 'flex flex-col gap-4 lg:col-span-2 lg:row-span-2 lg:p-7']}>
+      <FeatureIntro
+        icon={iconSales}
+        tone="accent"
+        title="Ventas rápidas"
+        description="Registrá cada venta en segundos: carrito, cantidades y cierre de cobro sin vueltas."
+      />
+      <div class:list={[mock, 'flex flex-1 flex-col justify-between gap-3.5']} aria-hidden="true">
+        <div class="flex flex-col gap-2.5 whitespace-nowrap">
+          <div class="flex items-start justify-between">
+            <span class="text-[13px] font-semibold text-text">Venta #1042</span>
+            <span class="text-xs text-text-quiet">Hoy, 10:24</span>
+          </div>
+          {
+            saleItems.map((item) => (
+              <div class="flex items-start justify-between text-[13px] text-text">
+                <span>{item.name}</span>
+                <span class="font-medium">{item.price}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="h-px w-full bg-line"></div>
+          <div class="flex flex-wrap gap-2">
+            {
+              paymentMethods.map((method) => (
+                <span
+                  class:list={[
+                    pill,
+                    method.active ? 'bg-text text-on-accent' : 'border border-line text-text-quiet',
+                  ]}
+                >
+                  {method.label}
+                </span>
+              ))
+            }
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs text-text-quiet">Total</span>
+              <span class="text-xl font-bold text-text lg:text-[22px]">$15.660</span>
+            </div>
+            <span class="rounded-[10px] bg-accent px-[22px] py-2.5 text-sm font-bold text-on-accent">Cobrar</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Stock bajo control -->
+    <article class:list={[card, 'flex flex-col gap-5 md:flex-row md:items-center md:gap-7 lg:col-span-2 lg:p-7']}>
+      <div class="flex-1">
+        <FeatureIntro
+          icon={iconStock}
+          tone="warning"
+          title="Stock bajo control"
+          description="Alertas automáticas de stock mínimo para que nunca te quedes sin lo que más se vende."
+        />
+      </div>
+      <div class:list={[mock, 'flex w-full flex-col gap-2.5 md:w-[250px] md:shrink-0']} aria-hidden="true">
+        {
+          stockRows.map((row) => (
+            <div class="flex items-center gap-2">
+              <span class="flex-1 text-[13px] font-medium text-text">{row.name}</span>
+              <span class="text-xs whitespace-nowrap text-text-quiet">{row.qty}</span>
+              <span class:list={[pill, row.pill]}>{row.status}</span>
+            </div>
+          ))
+        }
+      </div>
+    </article>
+
+    <!-- Medios de pago -->
+    <article class:list={[card, 'lg:p-6']}>
+      <FeatureIntro
+        icon={iconPayments}
+        tone="text"
+        title="Medios de pago diferenciados"
+        description="Efectivo, tarjeta, transferencia y cuenta corriente, todo distinguido para cerrar la caja sin sorpresas."
+      />
+    </article>
+
+    <!-- Clientes -->
+    <article class:list={[card, 'lg:p-6']}>
+      <FeatureIntro
+        icon={iconCustomers}
+        tone="accent"
+        title="Clientes y cuenta corriente"
+        description="Historial de compras y saldos pendientes por cliente, sin anotar nada a mano."
+      />
+    </article>
+
+    <!-- Estadísticas -->
+    <article class:list={[card, 'flex flex-col gap-5 md:flex-row md:items-center md:gap-7 lg:col-span-3 lg:p-7']}>
+      <div class="md:w-[300px] md:shrink-0">
+        <FeatureIntro
+          icon={iconStats}
+          tone="warning"
+          title="Estadísticas del negocio"
+          description="Ganancias, productos más vendidos y comparativas mes a mes, de un vistazo."
+        />
+      </div>
+      <div class:list={[mock, 'flex flex-1 flex-col gap-3']} aria-hidden="true">
+        <div class="flex items-center gap-2.5">
+          <div class="flex flex-col gap-0.5 whitespace-nowrap">
+            <span class="text-xs text-text-quiet">Ventas de la semana</span>
+            <span class="text-lg font-bold text-text lg:text-xl">$248.300</span>
+          </div>
+          <span class:list={[pill, 'border border-line text-text']}>▲ 12% vs. semana pasada</span>
+        </div>
+        <div class="flex items-end gap-3">
+          {
+            weekBars.map((bar) => (
+              <div class="flex flex-1 flex-col items-center gap-1.5">
+                <div
+                  class:list={['w-full rounded-t-md', bar.highlight ? 'bg-accent' : 'bg-text/85']}
+                  style={`height: ${bar.height}px`}
+                  data-bar
+                />
+                <span class="text-[11px] font-medium text-text-quiet">{bar.day}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </article>
+
+    <!-- Cajeros -->
+    <article class:list={[card, 'lg:p-6']}>
+      <FeatureIntro
+        icon={iconCashiers}
+        tone="text"
+        title="Cajeros y rendimiento"
+        description="Cada cajero con su propio usuario, para ordenar turnos y evaluar desempeño."
+      />
+    </article>
+  </div>
+</section>

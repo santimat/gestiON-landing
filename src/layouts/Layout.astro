@@ -1,0 +1,36 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'gestiON' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=plein@700&display=swap"
+    />
+    <title>{title}</title>
+    <script is:inline>
+      // Oculta los elementos animados antes del primer pintado (ver global.css).
+      // El timeout es un seguro por si el script de animaciones no llega a cargar.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-anim');
+        setTimeout(() => document.documentElement.classList.remove('js-anim'), 3000);
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-page text-text font-sans antialiased">
+    <slot />
+  </body>
+</html>

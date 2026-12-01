@@ -1,0 +1,53 @@
+---
+import dotBefore from '@/assets/icons/dot-before.svg';
+import dotAfter from '@/assets/icons/dot-after.svg';
+
+const painPoints = [
+  {
+    before: 'Anotar cada venta a mano en un cuaderno, sin saber qué se vendió ni cómo se pagó.',
+    after: 'Cada venta queda registrada al instante, con el detalle y el medio de pago.',
+  },
+  {
+    before: 'Revisar producto por producto para saber qué falta reponer.',
+    after: 'Alertas automáticas de stock mínimo, antes de que te quedes sin nada.',
+  },
+  {
+    before: 'Actualizar precios a mano en una carpeta, hoja por hoja.',
+    after: 'Precios y stock siempre al día, con cuenta corriente de clientes incluida.',
+  },
+];
+---
+
+<section
+  id="problema"
+  class="flex flex-col items-center gap-8 bg-text px-5 py-16 lg:gap-12 lg:px-30 lg:py-24"
+  aria-labelledby="problema-title"
+>
+  <h2 id="problema-title" class="text-center text-[26px] font-bold text-on-accent lg:text-[32px]" data-reveal>
+    ¿Te suena familiar?
+  </h2>
+
+  <ul class="grid w-full max-w-[1144px] gap-4 lg:grid-cols-3 lg:gap-7 lg:px-1" data-reveal-stagger>
+    {
+      painPoints.map(({ before, after }) => (
+        <li class="flex flex-col gap-4 rounded-2xl border border-line bg-page px-[22px] py-6 shadow-[0_1px_8px_0_var(--color-shadow)] lg:px-6 lg:py-7">
+          <p class="relative flex items-start gap-2.5 text-[15px] text-text-quiet">
+            <img src={dotBefore.src} width="10" height="20" alt="" class="shrink-0" />
+            <span class="sr-only">Antes:</span>
+            <s class="flex-1">{before}</s>
+            <span
+              class="absolute top-[19px] -bottom-[21px] left-1 w-0.5 rounded-[1px] bg-linear-to-b from-line to-accent"
+              aria-hidden="true"
+              data-problem-line
+            />
+          </p>
+          <p class="flex items-start gap-2.5 text-[15px] font-semibold text-text">
+            <img src={dotAfter.src} width="10" height="20" alt="" class="shrink-0" />
+            <span class="sr-only">Con GestiON:</span>
+            <span class="flex-1">{after}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

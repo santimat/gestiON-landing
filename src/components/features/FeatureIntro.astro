@@ -1,0 +1,26 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  icon: ImageMetadata;
+  tone: 'accent' | 'warning' | 'text';
+  title: string;
+  description: string;
+}
+
+const { icon, tone, title, description } = Astro.props;
+
+const toneClass = {
+  accent: 'bg-accent',
+  warning: 'bg-warning',
+  text: 'bg-text',
+}[tone];
+---
+
+<div class="flex flex-col gap-4">
+  <span class:list={['flex size-13 shrink-0 items-center justify-center rounded-[14px]', toneClass]}>
+    <img src={icon.src} width="24" height="24" alt="" />
+  </span>
+  <h3 class="text-base font-bold text-text lg:text-lg">{title}</h3>
+  <p class="text-sm leading-normal text-text-quiet">{description}</p>
+</div>

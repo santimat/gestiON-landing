@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import step1Image from '@/assets/img/step-1.webp';
+import step2Image from '@/assets/img/step-2.webp';
+import step3Image from '@/assets/img/step-3.webp';
+import checkIcon from '@/assets/icons/check.svg';
+import chevronDown from '@/assets/icons/chevron-down.svg';
+
+const steps = [
+  {
+    title: 'Registrá tu comercio',
+    description: 'Creamos la cuenta de tu comercio y vos definís quién usa el sistema y con qué permisos.',
+    details: [
+      'Alta del comercio con su nombre y datos de contacto',
+      'Usuario de dueño con acceso a todo el negocio',
+      'Una cuenta para cada cajero, sin límite de dispositivos',
+    ],
+    image: step1Image,
+    imageAlt: 'Dueña de una librería creando la cuenta de su comercio en una notebook',
+  },
+  {
+    title: 'Cargamos tus productos por vos',
+    description:
+      'Nos compartís tu lista de productos y hacemos la carga inicial del catálogo. Está incluida en la suscripción, sin costo extra.',
+    details: [
+      'Productos organizados por categoría, con precio',
+      'Stock actual y stock mínimo para las alertas',
+      'Promociones, como el descuento por pago en efectivo',
+    ],
+    image: step2Image,
+    imageAlt: 'Persona escaneando el código de barras de un producto junto a una notebook',
+  },
+  {
+    title: 'Empezá a vender',
+    description: 'Desde el primer día registrás ventas en segundos y el stock se actualiza solo con cada venta.',
+    details: [
+      'Venta con carrito, medio de pago y descuentos aplicados',
+      'Stock descontado automáticamente en cada operación',
+      'Dashboard con ventas del día y productos para reponer',
+    ],
+    image: step3Image,
+    imageAlt: 'Vendedora entregando una compra a una clienta, con una tablet que muestra la venta registrada',
+  },
+];
+
+const total = steps.length;
+---
+
+<section
+  id="como-funciona"
+  class="flex scroll-mt-20 flex-col items-center gap-10 bg-page px-5 py-16 lg:gap-14 lg:px-30 lg:py-24"
+  aria-labelledby="como-funciona-title"
+>
+  <div class="flex flex-col items-center gap-4 text-center" data-reveal-stagger>
+    <h2 id="como-funciona-title" class="text-[26px] font-bold text-text lg:text-[32px]">
+      Empezar es más simple de lo que pensás
+    </h2>
+    <p class="text-base leading-normal text-text-quiet lg:text-lg">
+      En tres pasos tu comercio pasa del cuaderno al sistema, sin instalaciones complicadas.
+    </p>
+  </div>
+
+  <!-- Desktop: pasos alternando imagen y texto -->
+  <ol class="hidden w-full max-w-[1200px] flex-col gap-24 lg:flex">
+    {
+      steps.map((step, i) => (
+        <li
+          class:list={['flex items-center gap-20', i % 2 === 1 && 'flex-row-reverse']}
+          data-step
+          data-step-side={i % 2 === 1 ? 'right' : 'left'}
+        >
+          <div
+            class="flex h-[400px] w-[540px] shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-line bg-panel shadow-[0_12px_32px_0_rgba(29,53,87,0.1)]"
+            data-step-media
+          >
+            <Image
+              src={step.image}
+              alt={step.imageAlt}
+              widths={[540, 1080]}
+              sizes="540px"
+              class="aspect-[1448/1086] w-full object-cover"
+            />
+          </div>
+          <div class="flex flex-1 flex-col gap-5" data-step-text>
+            <div class="flex items-center gap-3">
+              <span class="flex size-11 items-center justify-center rounded-full bg-accent text-lg font-bold text-on-accent">
+                {i + 1}
+              </span>
+              <span class="text-[13px] font-semibold tracking-[0.08em] text-accent uppercase">
+                Paso {i + 1} de {total}
+              </span>
+            </div>
+            <h3 class="text-[32px] leading-[1.2] font-bold text-text">{step.title}</h3>
+            <p class="text-[17px] leading-[1.55] text-text-quiet">{step.description}</p>
+            <ul class="flex flex-col gap-3.5">
+              {step.details.map((detail) => (
+                <li class="flex items-center gap-3 text-[15px] leading-[1.4] text-text">
+                  <span class="flex size-[26px] shrink-0 items-center justify-center">
+                    <img src={checkIcon.src} width="14" height="14" alt="" />
+                  </span>
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Mobile: acordeón, un paso abierto a la vez -->
+  <!-- data-accordion: animations.ts anima la apertura/cierre; sin JS funciona igual con <details name> -->
+  <ol class="flex w-full flex-col gap-3 lg:hidden" data-reveal-stagger data-accordion>
+    {
+      steps.map((step, i) => (
+        <li>
+          <details
+            name="como-funciona-pasos"
+            open={i === 0}
+            class="group rounded-2xl border border-line bg-page p-[18px] transition-colors duration-300 open:border-text data-closing:border-line!"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3.5 [&::-webkit-details-marker]:hidden">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-text text-base font-bold text-on-accent">
+                {i + 1}
+              </span>
+              <span class="flex flex-1 flex-col gap-1">
+                <span class="text-[11px] font-semibold tracking-[0.08em] text-text-light uppercase">
+                  Paso {i + 1} de {total}
+                </span>
+                <span class="text-xl leading-[1.2] font-bold text-text">{step.title}</span>
+              </span>
+              <span
+                class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-page text-text transition-colors duration-300 group-open:border-text group-open:bg-text group-open:text-on-accent group-data-closing:border-line! group-data-closing:bg-page! group-data-closing:text-text!"
+                aria-hidden="true"
+              >
+                <span
+                  class="block size-[18px] bg-current transition-transform duration-300 group-open:rotate-180 group-data-closing:rotate-0!"
+                  style={`mask: url(${chevronDown.src}) center / contain no-repeat; -webkit-mask: url(${chevronDown.src}) center / contain no-repeat;`}
+                />
+              </span>
+            </summary>
+
+            <div class="overflow-hidden" data-accordion-content>
+              <div class="flex flex-col gap-4 pt-[18px]">
+                <div class="flex h-[190px] items-center justify-center overflow-hidden rounded-xl border border-line bg-page">
+                  <Image
+                    src={step.image}
+                    alt={step.imageAlt}
+                    widths={[400, 800]}
+                    sizes="(min-width: 1024px) 0px, 100vw"
+                    class="aspect-[1448/1086] w-full object-cover"
+                  />
+                </div>
+                <p class="text-[15px] leading-[1.55] text-text-quiet">{step.description}</p>
+                <ul class="flex flex-col gap-3.5">
+                  {step.details.map((detail) => (
+                    <li class="flex items-center gap-3 text-[15px] leading-[1.4] text-text">
+                      <span class="flex size-[26px] shrink-0 items-center justify-center">
+                        <img src={checkIcon.src} width="14" height="14" alt="" />
+                      </span>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,106 @@
+---
+import messageIcon from '@/assets/icons/message-circle.svg';
+import plusIcon from '@/assets/icons/plus.svg';
+import minusIcon from '@/assets/icons/minus.svg';
+import { CONTACT_URL } from '@/data/site';
+
+const faqs = [
+  {
+    question: '¿Qué tipo de comercio puede usar GestiON?',
+    answer:
+      'Nació en una librería de barrio, pero sirve para cualquier comercio que venda productos y necesite controlar su stock: kioscos, ferreterías, despensas, locales de indumentaria, regalerías y más.',
+  },
+  {
+    question: '¿Cuánto cuesta y qué incluye?',
+    answer:
+      'Hay un único plan de $20.000 por mes por comercio. Incluye hosting, base de datos y almacenamiento de imágenes, la carga inicial de tu catálogo y acceso para dueño y cajeros, sin límite de dispositivos.',
+  },
+  {
+    question: '¿Tengo que cargar todos mis productos yo?',
+    answer:
+      'No. Nos compartís tu lista de productos y hacemos la carga inicial del catálogo, con categorías, precios, stock actual y stock mínimo. Está incluida en la suscripción, sin costo extra.',
+  },
+  {
+    question: '¿Necesito instalar algo o comprar equipos?',
+    answer:
+      'No. GestiON funciona desde el navegador de tu celular, tablet o PC, así que podés usar los equipos que ya tenés en el comercio.',
+  },
+  {
+    question: '¿Pueden usarlo mis empleados?',
+    answer:
+      'Sí. Cada cajero tiene su propio usuario, sin límite de dispositivos, y vos como dueño tenés acceso a todo el negocio y al rendimiento de cada uno.',
+  },
+  {
+    question: '¿Qué medios de pago puedo registrar?',
+    answer:
+      'Efectivo, tarjeta, transferencia y cuenta corriente. Cada venta queda registrada con su medio de pago y podés aplicar promociones, como el descuento por pago en efectivo.',
+  },
+  {
+    question: '¿Mis datos están separados de los de otros comercios?',
+    answer:
+      'Sí. Cada comercio tiene su propia cuenta y solo los usuarios que vos habilitás pueden ver tus ventas, productos y clientes.',
+  },
+];
+
+const maskStyle = (src: string) =>
+  `mask: url(${src}) center / contain no-repeat; -webkit-mask: url(${src}) center / contain no-repeat;`;
+---
+
+<section
+  id="faq"
+  class="scroll-mt-20 bg-page px-5 py-16 lg:bg-text lg:px-30 lg:py-28"
+  aria-labelledby="faq-title"
+>
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-10 lg:flex-row lg:items-start lg:gap-20">
+    <div class="flex flex-col items-start gap-5 lg:w-[380px] lg:shrink-0" data-reveal-stagger>
+      <p class="text-sm font-bold tracking-[0.08em] text-accent uppercase lg:text-xl">Preguntas frecuentes</p>
+      <h2 id="faq-title" class="text-[28px] leading-[1.2] font-bold text-text lg:text-4xl lg:text-on-accent">
+        Todo lo que necesitás saber antes de empezar
+      </h2>
+      <p class="text-base leading-[1.55] text-text-quiet lg:text-[17px] lg:text-on-accent">
+        Reunimos las dudas más comunes de los comercios que quieren dejar el cuaderno. Si no encontrás la tuya,
+        escribinos.
+      </p>
+      <a
+        href={CONTACT_URL}
+        class="flex items-center gap-2 rounded-[10px] bg-text px-5 py-3 text-[15px] font-semibold text-on-accent transition-opacity hover:opacity-90 lg:bg-accent"
+      >
+        <img src={messageIcon.src} width="18" height="18" alt="" />
+        Hacer una consulta
+      </a>
+    </div>
+
+    <!-- data-accordion: animations.ts anima la apertura/cierre; sin JS funciona igual con <details name> -->
+    <div class="flex flex-1 flex-col gap-3" data-accordion data-reveal-stagger>
+      {
+        faqs.map((faq, i) => (
+          <details
+            name="faq"
+            open={i === 0}
+            class="group rounded-[14px] border border-line bg-page py-5 pr-5 pl-6 transition-colors duration-300 open:border-text data-closing:border-line!"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+              <span class="flex-1 text-[17px] leading-[1.4] font-semibold text-text">{faq.question}</span>
+              <span
+                class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-page text-text transition-[background-color,border-color,color,rotate] duration-300 group-open:rotate-180 group-open:border-text group-open:bg-text group-open:text-on-accent group-data-closing:rotate-0! group-data-closing:border-line! group-data-closing:bg-page! group-data-closing:text-text!"
+                aria-hidden="true"
+              >
+                <span
+                  class="block size-4 bg-current group-open:hidden group-data-closing:block!"
+                  style={maskStyle(plusIcon.src)}
+                />
+                <span
+                  class="hidden size-4 bg-current group-open:block group-data-closing:hidden!"
+                  style={maskStyle(minusIcon.src)}
+                />
+              </span>
+            </summary>
+            <div class="overflow-hidden" data-accordion-content>
+              <p class="pt-3 text-[15px] leading-[1.6] text-text-quiet">{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
