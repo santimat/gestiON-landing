@@ -53,13 +53,13 @@ const maskStyle = (src: string) =>
 >
   <div class="mx-auto flex max-w-[1200px] flex-col gap-10 lg:flex-row lg:items-start lg:gap-20">
     <div class="flex flex-col items-start gap-5 lg:w-[380px] lg:shrink-0" data-reveal-stagger>
-      <p class="text-sm font-bold tracking-[0.08em] text-accent uppercase lg:text-xl lg:text-accent-on-dark">
+      <p class="text-sm font-bold tracking-[0.08em] text-accent uppercase lg:text-lg lg:text-accent-on-dark">
         Preguntas frecuentes
       </p>
-      <h2 id="faq-title" class="text-[28px] leading-[1.2] font-bold text-text lg:text-4xl lg:text-on-accent">
+      <h2 id="faq-title" class="text-heading leading-[1.2] font-bold text-text lg:text-section lg:text-on-accent">
         Todo lo que necesitás saber antes de empezar
       </h2>
-      <p class="text-base leading-[1.55] text-text-quiet lg:text-[17px] lg:text-on-accent">
+      <p class="text-base leading-[1.55] text-text-quiet lg:text-lg lg:text-on-accent">
         Reunimos las dudas más comunes de los comercios que quieren dejar el cuaderno.{
           CONTACT_URL && ' Si no encontrás la tuya, escribinos.'
         }
@@ -69,7 +69,7 @@ const maskStyle = (src: string) =>
           <a
             href={CONTACT_URL}
             {...externalLinkProps(CONTACT_URL)}
-            class="flex items-center gap-2 rounded-[10px] bg-text px-5 py-3 text-[15px] font-semibold text-on-accent transition-opacity hover:opacity-90 lg:bg-accent"
+            class="flex items-center gap-2 rounded-control bg-text px-5 py-3 text-base font-semibold text-on-accent transition-opacity hover:opacity-90 lg:bg-accent"
           >
             <img src={messageIcon.src} width="18" height="18" alt="" />
             Hacer una consulta
@@ -86,10 +86,10 @@ const maskStyle = (src: string) =>
           <details
             name="faq"
             open={i === 0}
-            class="group rounded-[14px] border border-line bg-page py-5 pr-5 pl-6 transition-colors duration-300 open:border-text data-closing:border-line!"
+            class="group rounded-card border border-line bg-page py-5 pr-5 pl-6 transition-colors duration-300 open:border-text data-closing:border-line!"
           >
             <summary class="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
-              <span class="flex-1 text-[17px] leading-[1.4] font-semibold text-text">{faq.question}</span>
+              <span class="flex-1 text-lg leading-[1.4] font-semibold text-text">{faq.question}</span>
               <span
                 class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-page text-text transition-[background-color,border-color,color,rotate] duration-300 group-open:rotate-180 group-open:border-text group-open:bg-text group-open:text-on-accent group-data-closing:rotate-0! group-data-closing:border-line! group-data-closing:bg-page! group-data-closing:text-text!"
                 aria-hidden="true"
@@ -105,7 +105,7 @@ const maskStyle = (src: string) =>
               </span>
             </summary>
             <div class="overflow-hidden" data-accordion-content>
-              <p class="pt-3 text-[15px] leading-[1.6] text-text-quiet">{faq.answer}</p>
+              <p class="pt-3 text-base leading-[1.6] text-text-quiet">{faq.answer}</p>
             </div>
           </details>
         ))

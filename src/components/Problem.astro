@@ -23,25 +23,25 @@ const painPoints = [
   class="flex flex-col items-center gap-8 bg-text px-5 py-16 lg:gap-12 lg:px-30 lg:py-24"
   aria-labelledby="problema-title"
 >
-  <h2 id="problema-title" class="text-center text-[26px] font-bold text-on-accent lg:text-[32px]" data-reveal>
+  <h2 id="problema-title" class="text-center text-heading font-bold text-on-accent lg:text-section" data-reveal>
     ¿Te suena familiar?
   </h2>
 
   <ul class="grid w-full max-w-[1144px] gap-4 lg:grid-cols-3 lg:gap-7 lg:px-1" data-reveal-stagger>
     {
       painPoints.map(({ before, after }) => (
-        <li class="flex flex-col gap-4 rounded-2xl border border-line bg-page px-[22px] py-6 shadow-[0_1px_8px_0_var(--color-shadow)] lg:px-6 lg:py-7">
-          <p class="relative flex items-start gap-2.5 text-[15px] text-text-quiet">
+        <li class="flex flex-col gap-4 rounded-card border border-line bg-page px-[22px] py-6 shadow-card lg:px-6 lg:py-7">
+          <p class="relative flex items-start gap-2.5 text-base text-text-quiet">
             <img src={dotBefore.src} width="10" height="20" alt="" class="shrink-0" />
             <span class="sr-only">Antes:</span>
             <s class="flex-1">{before}</s>
             <span
-              class="absolute top-[19px] -bottom-[21px] left-1 w-0.5 rounded-[1px] bg-linear-to-b from-line to-accent"
+              class="absolute top-[19px] -bottom-[21px] left-1 w-0.5 rounded-full bg-linear-to-b from-line to-accent"
               aria-hidden="true"
               data-problem-line
             />
           </p>
-          <p class="flex items-start gap-2.5 text-[15px] font-semibold text-text">
+          <p class="flex items-start gap-2.5 text-base font-semibold text-text">
             <img src={dotAfter.src} width="10" height="20" alt="" class="shrink-0" />
             <span class="sr-only">Con GestiON:</span>
             <span class="flex-1">{after}</span>

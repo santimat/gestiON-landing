@@ -18,7 +18,7 @@ const links = [
 >
   <!-- Fondo animado: crece desde el centro hasta cubrir todo el header al scrollear -->
   <div
-    class="absolute inset-x-0 top-0 -bottom-px -z-10 scale-0 border-b border-line bg-page/92 opacity-0 shadow-[0_4px_20px_0_var(--color-shadow)] backdrop-blur-[12px] rounded-[44px] transition-[scale,opacity,border-radius] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-scrolled:scale-100 group-data-scrolled:rounded-none group-data-scrolled:opacity-100 group-data-menu-open:bg-page motion-reduce:transition-none"
+    class="absolute inset-x-0 top-0 -bottom-px -z-10 scale-0 border-b border-line bg-page/92 opacity-0 shadow-card backdrop-blur-[12px] rounded-[44px] transition-[scale,opacity,border-radius] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-scrolled:scale-100 group-data-scrolled:rounded-none group-data-scrolled:opacity-100 group-data-menu-open:bg-page motion-reduce:transition-none"
     aria-hidden="true"
   ></div>
   <nav
@@ -39,19 +39,19 @@ const links = [
         />
       </span>
       <span
-        class="font-display text-[22px] font-bold text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:text-[32px]"
+        class="font-display text-title font-bold text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:text-section"
       >
         GestiON
       </span>
     </a>
 
-    <ul class="hidden items-center gap-3 text-[15px] font-medium lg:flex">
+    <ul class="hidden items-center gap-3 text-base font-medium lg:flex">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
-              class="rounded-lg px-3 py-2 text-on-accent/85 transition-colors duration-200 hover:bg-on-accent/15 hover:text-on-accent group-data-scrolled:text-text-quiet group-data-scrolled:hover:bg-line/60 group-data-scrolled:hover:text-text"
+              class="rounded-control px-3 py-2 text-on-accent/85 transition-colors duration-200 hover:bg-on-accent/15 hover:text-on-accent group-data-scrolled:text-text-quiet group-data-scrolled:hover:bg-line/60 group-data-scrolled:hover:text-text"
             >
               {link.label}
             </a>
@@ -63,7 +63,7 @@ const links = [
     <div class="flex items-center gap-3.5">
       <a
         href="#precios"
-        class="rounded-lg bg-accent px-3.5 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 lg:px-5 lg:py-[11px] lg:text-[15px]"
+        class="rounded-control bg-accent px-3.5 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 lg:px-5 lg:py-[11px] lg:text-base"
       >
         {PLAN_CTA_LABEL}
       </a>
@@ -87,7 +87,7 @@ const links = [
     {
       links.map((link) => (
         <li>
-          <a href={link.href} class="block rounded-lg px-2 py-2.5 text-text hover:bg-panel">
+          <a href={link.href} class="block rounded-control px-2 py-2.5 text-text hover:bg-panel">
             {link.label}
           </a>
         </li>

@@ -35,9 +35,9 @@ const weekBars = [
   { day: 'D', height: 22 },
 ];
 
-const card = 'rounded-2xl border border-line bg-page p-[22px] shadow-[0_1px_8px_0_var(--color-shadow)]';
-const mock = 'rounded-xl border border-line bg-page p-4';
-const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap';
+const card = 'rounded-card border border-line bg-page p-[22px] shadow-card';
+const mock = 'rounded-inner border border-line bg-page p-4';
+const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
 ---
 
 <section
@@ -45,7 +45,7 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
   class="flex scroll-mt-20 flex-col items-center gap-10 bg-page px-5 py-16 lg:gap-14 lg:px-30 lg:py-24"
   aria-labelledby="funciones-title"
 >
-  <h2 id="funciones-title" class="text-center text-[26px] font-bold text-text lg:text-[32px]" data-reveal>
+  <h2 id="funciones-title" class="text-center text-heading font-bold text-text lg:text-section" data-reveal>
     Todo lo que tu comercio necesita, en un solo sistema
   </h2>
 
@@ -61,12 +61,12 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
       <div class:list={[mock, 'flex flex-1 flex-col justify-between gap-3.5']} aria-hidden="true">
         <div class="flex flex-col gap-2.5 whitespace-nowrap">
           <div class="flex items-start justify-between">
-            <span class="text-[13px] font-semibold text-text">Venta #1042</span>
+            <span class="text-sm font-semibold text-text">Venta #1042</span>
             <span class="text-xs text-text-quiet">Hoy, 10:24</span>
           </div>
           {
             saleItems.map((item) => (
-              <div class="flex items-start justify-between text-[13px] text-text">
+              <div class="flex items-start justify-between text-sm text-text">
                 <span>{item.name}</span>
                 <span class="font-medium">{item.price}</span>
               </div>
@@ -92,9 +92,9 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
           <div class="flex items-center justify-between">
             <div class="flex flex-col gap-0.5">
               <span class="text-xs text-text-quiet">Total</span>
-              <span class="text-xl font-bold text-text lg:text-[22px]">$15.660</span>
+              <span class="text-title font-bold text-text">$15.660</span>
             </div>
-            <span class="rounded-[10px] bg-accent px-[22px] py-2.5 text-sm font-bold text-on-accent">Cobrar</span>
+            <span class="rounded-control bg-accent px-[22px] py-2.5 text-sm font-bold text-on-accent">Cobrar</span>
           </div>
         </div>
       </div>
@@ -114,7 +114,7 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
         {
           stockRows.map((row) => (
             <div class="flex items-center gap-2">
-              <span class="flex-1 text-[13px] font-medium text-text">{row.name}</span>
+              <span class="flex-1 text-sm font-medium text-text">{row.name}</span>
               <span class="text-xs whitespace-nowrap text-text-quiet">{row.qty}</span>
               <span class:list={[pill, row.pill]}>{row.status}</span>
             </div>
@@ -157,7 +157,7 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
         <div class="flex items-center gap-2.5">
           <div class="flex flex-col gap-0.5 whitespace-nowrap">
             <span class="text-xs text-text-quiet">Ventas de la semana</span>
-            <span class="text-lg font-bold text-text lg:text-xl">$248.300</span>
+            <span class="text-lg font-bold text-text lg:text-title">$248.300</span>
           </div>
           <span class:list={[pill, 'border border-line text-text']}>▲ 12% vs. semana pasada</span>
         </div>
@@ -166,11 +166,11 @@ const pill = 'rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowr
             weekBars.map((bar) => (
               <div class="flex flex-1 flex-col items-center gap-1.5">
                 <div
-                  class:list={['w-full rounded-t-md', bar.highlight ? 'bg-accent' : 'bg-text/85']}
+                  class:list={['w-full rounded-t-inner', bar.highlight ? 'bg-accent' : 'bg-text/85']}
                   style={`height: ${bar.height}px`}
                   data-bar
                 />
-                <span class="text-[11px] font-medium text-text-quiet">{bar.day}</span>
+                <span class="text-xs font-medium text-text-quiet">{bar.day}</span>
               </div>
             ))
           }

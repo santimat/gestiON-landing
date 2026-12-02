@@ -71,12 +71,12 @@ const topBarScale = 104 / 200;
 
 <section id="vista-sistema" class="bg-page px-5 pt-10 pb-25" aria-labelledby="vista-sistema-title">
   <div
-    class="mx-auto flex max-w-[1392px] flex-col gap-8 overflow-hidden rounded-[32px] bg-text px-6 pt-10 lg:gap-[30px] lg:px-24 lg:pt-[70px]"
+    class="mx-auto flex max-w-[1392px] flex-col gap-8 overflow-hidden rounded-container bg-text px-6 pt-10 lg:gap-[30px] lg:px-24 lg:pt-[70px]"
   >
     <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10" data-reveal-stagger>
       <h2
         id="vista-sistema-title"
-        class="text-[32px] leading-[1.15] font-bold tracking-[-0.01em] text-on-accent sm:text-[40px] lg:text-[52px]"
+        class="text-section leading-[1.15] font-bold tracking-[-0.01em] text-on-accent sm:text-display-sm lg:text-display"
       >
         <span class="block">Todo tu negocio,</span>{' '}
         <span class="block">en una sola pantalla</span>
@@ -88,7 +88,7 @@ const topBarScale = 104 / 200;
         </p>
         <a
           href="#precios"
-          class="rounded-full bg-page px-[30px] py-3.5 text-base font-semibold text-text shadow-[0_6px_18px_0_rgba(0,0,0,0.18)] transition-opacity hover:opacity-90"
+          class="rounded-control bg-page px-[26px] py-[15px] text-base font-bold text-text shadow-card transition-opacity hover:opacity-90"
         >
           {PLAN_CTA_LABEL}
         </a>
@@ -97,14 +97,14 @@ const topBarScale = 104 / 200;
 
     <!-- Mockup del dashboard -->
     <div
-      class="mx-auto w-full max-w-[1100px] rounded-t-[20px] bg-page p-2 pb-0 drop-shadow-[0_-6px_4px_var(--color-page)] sm:rounded-t-[28px] sm:p-3 sm:pb-0"
+      class="mx-auto w-full max-w-[1100px] rounded-t-card bg-page p-2 pb-0 drop-shadow-[0_-6px_4px_var(--color-page)] sm:rounded-t-container sm:p-3 sm:pb-0"
       role="img"
       aria-label="Vista previa del dashboard de GestiON con ganancias, ventas, stock bajo y productos más vendidos"
       data-mockup
     >
       <div
         id="dashboard-viewport"
-        class="relative overflow-hidden rounded-t-[12px] bg-page sm:rounded-t-[18px]"
+        class="relative overflow-hidden rounded-t-control bg-page sm:rounded-t-inner"
         style={`aspect-ratio: ${DASH_WIDTH} / ${DASH_VISIBLE_HEIGHT}; --dash-scale: 0.7472;`}
         aria-hidden="true"
       >

@@ -21,7 +21,7 @@ const businessTypes = ['Librerías', 'Kioscos', 'Ferreterías', 'Indumentaria', 
   <div class="absolute inset-0 -z-10 bg-black/55" aria-hidden="true"></div>
 
   <div class="flex max-w-[640px] flex-col items-center gap-2.5 text-center text-on-accent" data-reveal-stagger>
-    <h2 id="para-tu-negocio-title" class="text-[22px] font-bold lg:text-[28px] lg:whitespace-nowrap">
+    <h2 id="para-tu-negocio-title" class="text-title font-bold lg:text-heading lg:whitespace-nowrap">
       Nace de una librería. Sirve para cualquier comercio.
     </h2>
     <p class="text-base">
@@ -37,7 +37,7 @@ const businessTypes = ['Librerías', 'Kioscos', 'Ferreterías', 'Indumentaria', 
   >
     {
       businessTypes.map((type) => (
-        <li class="rounded-2xl bg-page px-[18px] py-2.5 text-sm font-semibold whitespace-nowrap text-text">{type}</li>
+        <li class="rounded-pill bg-page px-[18px] py-2.5 text-sm font-semibold whitespace-nowrap text-text">{type}</li>
       ))
     }
   </ul>

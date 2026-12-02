@@ -15,19 +15,19 @@ const features = [
   aria-labelledby="precios-title"
 >
   <div class="flex flex-col items-center gap-2.5 text-center" data-reveal-stagger>
-    <h2 id="precios-title" class="text-[26px] font-bold text-text lg:text-[32px]">Un solo plan, todo incluido</h2>
+    <h2 id="precios-title" class="text-heading font-bold text-text lg:text-section">Un solo plan, todo incluido</h2>
     <p class="text-base text-text-quiet">
       Sin instalaciones ni licencias. Pagás una suscripción mensual y nosotros nos encargamos del resto.
     </p>
   </div>
 
   <div
-    class="flex w-full max-w-[520px] flex-col items-center gap-6 rounded-3xl bg-page px-6 py-8 shadow-[0_12px_24px_0_var(--color-shadow)] lg:border lg:border-line lg:py-12"
+    class="flex w-full max-w-[520px] flex-col items-center gap-6 rounded-container bg-page px-6 py-8 shadow-raised lg:border lg:border-line lg:py-12"
     data-pricing-card
   >
     <h3 class="text-base font-bold tracking-[0.06em] text-accent uppercase lg:text-text">Plan único</h3>
     <p class="flex flex-wrap items-center justify-center gap-x-1.5 text-text">
-      <span class="text-[44px] font-bold tabular-nums lg:text-[52px]" data-count-to="20000">$20.000</span>
+      <span class="text-display-sm font-bold tabular-nums lg:text-display" data-count-to="20000">$20.000</span>
       <span class="text-base text-text-quiet lg:text-lg">/ mes por comercio</span>
     </p>
     <ul class="flex w-full flex-col gap-3.5 lg:w-[400px]" data-reveal-stagger>
@@ -42,7 +42,7 @@ const features = [
     </ul>
     <!-- El plan todavía no está a la venta: en lugar del botón "Empezar ahora" se muestra un aviso. -->
     <p
-      class="flex w-full items-center justify-center gap-2.5 rounded-lg border border-dashed border-text/40 px-8 py-4 text-center text-base font-bold text-text lg:w-auto"
+      class="flex w-full items-center justify-center gap-2.5 rounded-control border border-dashed border-text/40 px-8 py-4 text-center text-base font-bold text-text lg:w-auto"
     >
       <span class="relative flex size-2.5" aria-hidden="true">
         <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden"

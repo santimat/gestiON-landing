@@ -52,7 +52,7 @@ const total = steps.length;
   aria-labelledby="como-funciona-title"
 >
   <div class="flex flex-col items-center gap-4 text-center" data-reveal-stagger>
-    <h2 id="como-funciona-title" class="text-[26px] font-bold text-text lg:text-[32px]">
+    <h2 id="como-funciona-title" class="text-heading font-bold text-text lg:text-section">
       Empezar es más simple de lo que pensás
     </h2>
     <p class="text-base leading-normal text-text-quiet lg:text-lg">
@@ -70,7 +70,7 @@ const total = steps.length;
           data-step-side={i % 2 === 1 ? 'right' : 'left'}
         >
           <div
-            class="flex h-[400px] w-[540px] shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-line bg-panel shadow-[0_12px_32px_0_rgba(29,53,87,0.1)]"
+            class="flex h-[400px] w-[540px] shrink-0 items-center justify-center overflow-hidden rounded-container border border-line bg-panel shadow-raised"
             data-step-media
           >
             <Image
@@ -86,15 +86,15 @@ const total = steps.length;
               <span class="flex size-11 items-center justify-center rounded-full bg-accent text-lg font-bold text-on-accent">
                 {i + 1}
               </span>
-              <span class="text-[13px] font-semibold tracking-[0.08em] text-accent uppercase">
+              <span class="text-xs font-semibold tracking-[0.08em] text-accent uppercase">
                 Paso {i + 1} de {total}
               </span>
             </div>
-            <h3 class="text-[32px] leading-[1.2] font-bold text-text">{step.title}</h3>
-            <p class="text-[17px] leading-[1.55] text-text-quiet">{step.description}</p>
+            <h3 class="text-section leading-[1.2] font-bold text-text">{step.title}</h3>
+            <p class="text-lg leading-[1.55] text-text-quiet">{step.description}</p>
             <ul class="flex flex-col gap-3.5">
               {step.details.map((detail) => (
-                <li class="flex items-center gap-3 text-[15px] leading-[1.4] text-text">
+                <li class="flex items-center gap-3 text-base leading-[1.4] text-text">
                   <span class="flex size-[26px] shrink-0 items-center justify-center">
                     <img src={checkIcon.src} width="14" height="14" alt="" />
                   </span>
@@ -117,17 +117,17 @@ const total = steps.length;
           <details
             name="como-funciona-pasos"
             open={i === 0}
-            class="group rounded-2xl border border-line bg-page p-[18px] transition-colors duration-300 open:border-text data-closing:border-line!"
+            class="group rounded-card border border-line bg-page p-[18px] transition-colors duration-300 open:border-text data-closing:border-line!"
           >
             <summary class="flex cursor-pointer list-none items-center gap-3.5 [&::-webkit-details-marker]:hidden">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-text text-base font-bold text-on-accent">
                 {i + 1}
               </span>
               <span class="flex flex-1 flex-col gap-1">
-                <span class="text-[11px] font-semibold tracking-[0.08em] text-text-light uppercase">
+                <span class="text-xs font-semibold tracking-[0.08em] text-text-light uppercase">
                   Paso {i + 1} de {total}
                 </span>
-                <span class="text-xl leading-[1.2] font-bold text-text">{step.title}</span>
+                <span class="text-title leading-[1.2] font-bold text-text">{step.title}</span>
               </span>
               <span
                 class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-page text-text transition-colors duration-300 group-open:border-text group-open:bg-text group-open:text-on-accent group-data-closing:border-line! group-data-closing:bg-page! group-data-closing:text-text!"
@@ -142,7 +142,7 @@ const total = steps.length;
 
             <div class="overflow-hidden" data-accordion-content>
               <div class="flex flex-col gap-4 pt-[18px]">
-                <div class="flex h-[190px] items-center justify-center overflow-hidden rounded-xl border border-line bg-page">
+                <div class="flex h-[190px] items-center justify-center overflow-hidden rounded-inner border border-line bg-page">
                   <Image
                     src={step.image}
                     alt={step.imageAlt}
@@ -151,10 +151,10 @@ const total = steps.length;
                     class="aspect-[1448/1086] w-full object-cover"
                   />
                 </div>
-                <p class="text-[15px] leading-[1.55] text-text-quiet">{step.description}</p>
+                <p class="text-base leading-[1.55] text-text-quiet">{step.description}</p>
                 <ul class="flex flex-col gap-3.5">
                   {step.details.map((detail) => (
-                    <li class="flex items-center gap-3 text-[15px] leading-[1.4] text-text">
+                    <li class="flex items-center gap-3 text-base leading-[1.4] text-text">
                       <span class="flex size-[26px] shrink-0 items-center justify-center">
                         <img src={checkIcon.src} width="14" height="14" alt="" />
                       </span>
