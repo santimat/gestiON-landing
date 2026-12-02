@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import heroImage from '@/assets/img/hero-image.webp';
+import { PLAN_CTA_LABEL } from '@/data/site';
 ---
 
 <section
@@ -21,7 +22,7 @@ import heroImage from '@/assets/img/hero-image.webp';
 
   <div class="flex w-full max-w-[997px] flex-col items-center gap-7 text-center text-on-accent lg:gap-[50px]">
     <h1 class="text-[32px] leading-[1.18] font-bold lg:text-[44px]">
-      <span class="block" data-hero-item>Dejá el cuaderno de ventas.</span>
+      <span class="block" data-hero-item>Dejá el cuaderno de ventas.</span>{' '}
       <span class="block" data-hero-item>Gestioná tu comercio desde un solo lugar.</span>
     </h1>
     <p class="text-base leading-normal font-medium lg:text-lg" data-hero-item>
@@ -33,7 +34,7 @@ import heroImage from '@/assets/img/hero-image.webp';
         href="#precios"
         class="rounded-lg bg-accent px-[26px] py-[15px] text-base font-bold text-on-accent shadow-[0_3px_11.2px_2px_var(--color-shadow)] transition-opacity hover:opacity-90"
       >
-        Empezar ahora
+        {PLAN_CTA_LABEL}
       </a>
       <a
         href="#como-funciona"

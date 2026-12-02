@@ -9,6 +9,7 @@ import lowStock from '@/assets/dashboard/low-stock.svg';
 import salesCurve from '@/assets/dashboard/sales-curve.svg';
 import guideLine from '@/assets/dashboard/guide-line.svg';
 import guideLineShort from '@/assets/dashboard/guide-line-short.svg';
+import { PLAN_CTA_LABEL } from '@/data/site';
 
 const DASH_WIDTH = 1440;
 const DASH_VISIBLE_HEIGHT = 616;
@@ -77,7 +78,7 @@ const topBarScale = 104 / 200;
         id="vista-sistema-title"
         class="text-[32px] leading-[1.15] font-bold tracking-[-0.01em] text-on-accent sm:text-[40px] lg:text-[52px]"
       >
-        <span class="block">Todo tu negocio,</span>
+        <span class="block">Todo tu negocio,</span>{' '}
         <span class="block">en una sola pantalla</span>
       </h2>
       <div class="flex flex-col items-start gap-6 lg:w-[460px] lg:shrink-0 lg:pt-[13px]">
@@ -89,7 +90,7 @@ const topBarScale = 104 / 200;
           href="#precios"
           class="rounded-full bg-page px-[30px] py-3.5 text-base font-semibold text-text shadow-[0_6px_18px_0_rgba(0,0,0,0.18)] transition-opacity hover:opacity-90"
         >
-          Empezar ahora
+          {PLAN_CTA_LABEL}
         </a>
       </div>
     </div>

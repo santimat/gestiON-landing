@@ -17,6 +17,7 @@
 
   /* Estados */
   --color-accent: #b62435; /* accent */
+  --color-accent-on-dark: #ef8a96; /* accent legible sobre fondos azules (5.15:1 sobre `text`) */
   --color-warning: #b8571e; /* warning */
 }
 
@@ -29,6 +30,7 @@
  * Ocultamiento previo a las animaciones de GSAP (ver Layout.astro y src/scripts/animations.ts).
  * Solo aplica si hay JS y el usuario no pidió reducir el movimiento; evita que el contenido
  * se vea un instante y después "salte" al estado inicial de la animación.
+ * Se usa `opacity` y no `visibility`, para que los links y botones sigan siendo alcanzables con Tab.
  */
 html.js-anim
   :is(
@@ -40,7 +42,25 @@ html.js-anim
     [data-pricing-card],
     [data-mockup-stats] > *
   ) {
-  visibility: hidden;
+  opacity: 0;
+}
+
+@layer base {
+  /* Deja lugar para el header fijo al saltar a una sección o al mover el foco con Tab,
+     así el destino no queda tapado. */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  /*
+   * Anillo de foco de dos tonos para teclado: un borde crema pegado al elemento y un
+   * contorno azul por fuera. Se ve tanto sobre fondos claros como sobre azules o fotos.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-page);
+  }
 }
 
 /* Scroll suave al navegar con los links internos (#funciones, #precios, ...),

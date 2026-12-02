@@ -39,7 +39,7 @@ function initScrollAnimations() {
     const heroItems = $('[data-hero-item]');
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
     if (heroBg) intro.fromTo(heroBg, { scale: 1.2 }, { scale: 1.08, duration: 1.8, ease: 'power2.out' }, 0);
-    intro.fromTo(heroItems, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.12 }, 0.15);
+    intro.fromTo(heroItems, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12 }, 0.15);
 
     // Hero: parallax suave de la foto mientras se scrollea hacia abajo.
     if (heroBg) {
@@ -54,8 +54,8 @@ function initScrollAnimations() {
     $('[data-reveal]').forEach((el) => {
       gsap.fromTo(
         el,
-        { autoAlpha: 0, y: 40 },
-        { autoAlpha: 1, y: 0, scrollTrigger: { trigger: el, start: 'top 88%', once: true } },
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, scrollTrigger: { trigger: el, start: 'top 88%', once: true } },
       );
     });
 
@@ -64,9 +64,9 @@ function initScrollAnimations() {
       const pop = group.dataset.revealStagger === 'pop';
       gsap.fromTo(
         Array.from(group.children),
-        pop ? { autoAlpha: 0, scale: 0.8, y: 12 } : { autoAlpha: 0, y: 40 },
+        pop ? { opacity: 0, scale: 0.8, y: 12 } : { opacity: 0, y: 40 },
         {
-          autoAlpha: 1,
+          opacity: 1,
           scale: 1,
           y: 0,
           duration: pop ? 0.6 : 0.8,
@@ -125,9 +125,9 @@ function initScrollAnimations() {
       if (stats) {
         gsap.fromTo(
           Array.from(stats.children),
-          { autoAlpha: 0, y: 30 },
+          { opacity: 0, y: 30 },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             duration: 0.6,
             stagger: 0.1,
@@ -160,15 +160,15 @@ function initScrollAnimations() {
       if (media) {
         tl.fromTo(
           media,
-          { autoAlpha: 0, x: fromRight ? 80 : -80, rotation: fromRight ? 2 : -2 },
-          { autoAlpha: 1, x: 0, rotation: 0, duration: 1 },
+          { opacity: 0, x: fromRight ? 80 : -80, rotation: fromRight ? 2 : -2 },
+          { opacity: 1, x: 0, rotation: 0, duration: 1 },
         );
       }
       if (text) {
         tl.fromTo(
           Array.from(text.children),
-          { autoAlpha: 0, y: 30 },
-          { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 },
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
           0.2,
         );
       }
@@ -179,8 +179,8 @@ function initScrollAnimations() {
     if (card) {
       gsap.fromTo(
         card,
-        { autoAlpha: 0, y: 60, scale: 0.94 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 1, scrollTrigger: { trigger: card, start: 'top 85%', once: true } },
+        { opacity: 0, y: 60, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 1, scrollTrigger: { trigger: card, start: 'top 85%', once: true } },
       );
     }
     $('[data-count-to]').forEach((el) => {
@@ -284,11 +284,35 @@ function initAccordions() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Teclado: lo que recibe foco no puede quedar oculto                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Las apariciones usan `opacity` (no `visibility`/autoAlpha) para que los links y botones
+ * que todavía no se animaron sigan siendo alcanzables con Tab. Si algo recibe foco antes
+ * de que su animación haya corrido, la completamos al instante para que se vea.
+ */
+function revealOnFocus() {
+  document.addEventListener('focusin', (event) => {
+    for (let el = event.target as Element | null; el && el !== document.body; el = el.parentElement) {
+      gsap.getTweensOf(el).forEach((tween) => {
+        const parent = tween.parent;
+        const owner = parent && parent !== gsap.globalTimeline ? parent : tween;
+        // Las animaciones atadas al scroll (parallax, mockup) siguen su propio recorrido.
+        if (owner.scrollTrigger?.vars.scrub) return;
+        owner.progress(1);
+      });
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ */
 
 initAccordions();
 initScrollAnimations();
+revealOnFocus();
 
-// A partir de acá GSAP controla la visibilidad; quitamos el ocultamiento inicial del CSS.
+// A partir de acá GSAP controla la opacidad; quitamos el ocultamiento inicial del CSS.
 root.classList.remove('js-anim');
 
 // Las imágenes y fuentes cambian alturas al cargar: recalculamos los puntos de disparo.

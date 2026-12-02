@@ -2,6 +2,7 @@
 import logoOnDark from '@/assets/icons/logo-on-dark.svg';
 import logoOnLight from '@/assets/icons/logo-on-light.svg';
 import menuIcon from '@/assets/icons/menu.svg';
+import { PLAN_CTA_LABEL } from '@/data/site';
 
 const links = [
   { label: 'Funciones', href: '#funciones' },
@@ -64,7 +65,7 @@ const links = [
         href="#precios"
         class="rounded-lg bg-accent px-3.5 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 lg:px-5 lg:py-[11px] lg:text-[15px]"
       >
-        Empezar gratis
+        {PLAN_CTA_LABEL}
       </a>
       <button
         id="menu-toggle"
