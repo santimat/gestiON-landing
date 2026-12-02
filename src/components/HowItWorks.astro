@@ -51,7 +51,11 @@ const total = steps.length;
   class="flex scroll-mt-20 flex-col items-center gap-10 bg-page px-5 py-16 lg:gap-14 lg:px-30 lg:py-24"
   aria-labelledby="como-funciona-title"
 >
-  <div class="flex flex-col items-center gap-4 text-center" data-reveal-stagger>
+  <!-- En desktop el encabezado se alinea a la izquierda con los pasos, para variar el ritmo de la página. -->
+  <div
+    class="flex flex-col items-center gap-4 text-center lg:w-full lg:max-w-[1200px] lg:items-start lg:text-left"
+    data-reveal-stagger
+  >
     <h2 id="como-funciona-title" class="text-heading font-bold text-text lg:text-section">
       Empezar es más simple de lo que pensás
     </h2>

@@ -108,8 +108,8 @@ function initScrollAnimations() {
     });
 
     // Vista del sistema: el mockup se "levanta" y se endereza a medida que entra en pantalla.
-    const mockup = document.querySelector('[data-mockup]');
-    if (mockup) {
+    // Hay dos (escritorio y vertical para mobile); solo uno se muestra según el ancho.
+    $('[data-mockup]').forEach((mockup) => {
       gsap.fromTo(
         mockup,
         { rotationX: 22, y: 90, scale: 0.9, transformPerspective: 1400, transformOrigin: '50% 0%' },
@@ -121,7 +121,7 @@ function initScrollAnimations() {
           scrollTrigger: { trigger: mockup, start: 'top 100%', end: 'top 40%', scrub: 0.6 },
         },
       );
-      const stats = document.querySelector('[data-mockup-stats]');
+      const stats = mockup.querySelector('[data-mockup-stats]');
       if (stats) {
         gsap.fromTo(
           Array.from(stats.children),
@@ -135,7 +135,7 @@ function initScrollAnimations() {
           },
         );
       }
-    }
+    });
 
     // Para cualquier comercio: parallax de la foto de fondo.
     $('[data-parallax]').forEach((img) => {

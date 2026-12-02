@@ -120,11 +120,19 @@ Reglas documentadas en `src/styles/global.css` (`@theme`).
 - [x] S5: el footer usa el mismo logo + "GestiON" en Plein que el header.
 - El mockup del dashboard (`SystemPreview.astro`) quedó afuera a propósito: es una ilustración escalada del producto.
 
-### Fase 3 — Composición
-- [ ] L1: legibilidad del hero.
-- [ ] L2: mockup en mobile.
-- [ ] L3: separación FAQ / footer.
-- [ ] L4, L5: variedad en encabezados y contornos de Funcionalidades.
+### Fase 3 — Composición ✅ 2026-12-02
+- [x] L1: el negro uniforme al 45% se reemplazó por un oscurecido suave (30%) + un degradado radial más oscuro
+      detrás del texto (`Hero.astro`). Los bordes muestran más la foto y el texto compite menos con la tablet.
+- [x] L2: **mockup vertical** para menos de 768 px (`SystemPreview.astro`): la misma pantalla en una columna, a tamaño
+      real (barra con logo, "Dashboard", selector de período, 4 estadísticas en 2 columnas, "Ventas en el tiempo" y
+      "Top 5"). Desde 768 px se sigue usando el de escritorio escalado. La animación de entrada cubre a los dos.
+      Verificado en 320, 360, 390 y 767 px sin textos cortados.
+- [x] L3: el footer tiene un borde superior (`on-accent/15`) en desktop, donde el FAQ también es azul.
+- [x] L4: el encabezado de "Cómo funciona" se alinea a la izquierda en desktop, con los pasos.
+- [x] L5: los mockups dentro de las cards de Funcionalidades usan el tono `panel` en lugar de un tercer borde.
+- [x] **Nuevo (encontrado al verificar):** a 360 px y menos la página se desbordaba a lo ancho por las filas del
+      ticket de venta de Funcionalidades (no se cortaban). Se corrigió con `grid-cols-1` y filas que pueden partirse;
+      también el chip "▲ 12% vs. semana pasada" a 320 px. Verificado: sin desborde en 320, 360, 390, 767 y 1440 px.
 
 ### Fase 4 — Terminación
 - [ ] A3: objetivos táctiles en mobile.

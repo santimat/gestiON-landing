@@ -18,7 +18,16 @@ import { PLAN_CTA_LABEL } from '@/data/site';
     data-hero-bg
     class="absolute inset-0 -z-10 size-full object-cover"
   />
-  <div class="absolute inset-0 -z-10 bg-black/45" aria-hidden="true"></div>
+  <!--
+    Capa para la legibilidad: un oscurecido general suave + un degradado radial más oscuro detrás
+    del texto. Así el texto no compite con la foto (la tablet) y los bordes dejan ver más la imagen.
+  -->
+  <div class="absolute inset-0 -z-10 bg-black/30" aria-hidden="true"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-radial-[ellipse_75%_55%_at_50%_55%] from-black/55 via-black/30 to-transparent"
+    aria-hidden="true"
+  >
+  </div>
 
   <div class="flex w-full max-w-[997px] flex-col items-center gap-7 text-center text-on-accent lg:gap-[50px]">
     <h1 class="text-section leading-[1.18] font-bold lg:text-display-sm">

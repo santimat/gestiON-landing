@@ -22,7 +22,11 @@ const columns = [
 ];
 ---
 
-<footer class="flex flex-col items-center gap-8 bg-text px-5 pt-10 pb-8 text-on-accent lg:px-30 lg:pt-14" data-reveal>
+<!-- En desktop el FAQ también es azul: el borde superior separa el footer para que no se fundan. -->
+<footer
+  class="flex flex-col items-center gap-8 bg-text px-5 pt-10 pb-8 text-on-accent lg:border-t lg:border-on-accent/15 lg:px-30 lg:pt-14"
+  data-reveal
+>
   <div class="flex w-full max-w-[1200px] flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
     <div class="flex flex-col gap-2.5">
       <!-- Misma marca que el header: logo + "GestiON" en Plein. -->

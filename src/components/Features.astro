@@ -36,7 +36,8 @@ const weekBars = [
 ];
 
 const card = 'rounded-card border border-line bg-page p-[22px] shadow-card';
-const mock = 'rounded-inner border border-line bg-page p-4';
+// Los mockups internos se distinguen por el tono (panel, más claro) en lugar de un tercer borde.
+const mock = 'rounded-inner bg-panel p-4';
 const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
 ---
 
@@ -49,7 +50,8 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
     Todo lo que tu comercio necesita, en un solo sistema
   </h2>
 
-  <div class="grid w-full max-w-[1200px] gap-4 lg:grid-cols-4 lg:gap-6" data-reveal-stagger>
+  <!-- grid-cols-1 (minmax(0, 1fr)) evita que un contenido largo ensanche la columna en pantallas angostas. -->
+  <div class="grid w-full max-w-[1200px] grid-cols-1 gap-4 lg:grid-cols-4 lg:gap-6" data-reveal-stagger>
     <!-- Ventas rápidas -->
     <article class:list={[card, 'flex flex-col gap-4 lg:col-span-2 lg:row-span-2 lg:p-7']}>
       <FeatureIntro
@@ -59,16 +61,16 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
         description="Registrá cada venta en segundos: carrito, cantidades y cierre de cobro sin vueltas."
       />
       <div class:list={[mock, 'flex flex-1 flex-col justify-between gap-3.5']} aria-hidden="true">
-        <div class="flex flex-col gap-2.5 whitespace-nowrap">
-          <div class="flex items-start justify-between">
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-3">
             <span class="text-sm font-semibold text-text">Venta #1042</span>
-            <span class="text-xs text-text-quiet">Hoy, 10:24</span>
+            <span class="shrink-0 text-xs text-text-quiet">Hoy, 10:24</span>
           </div>
           {
             saleItems.map((item) => (
-              <div class="flex items-start justify-between text-sm text-text">
-                <span>{item.name}</span>
-                <span class="font-medium">{item.price}</span>
+              <div class="flex items-start justify-between gap-3 text-sm text-text">
+                <span class="min-w-0">{item.name}</span>
+                <span class="shrink-0 font-medium whitespace-nowrap tabular-nums">{item.price}</span>
               </div>
             ))
           }
@@ -154,7 +156,7 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
         />
       </div>
       <div class:list={[mock, 'flex flex-1 flex-col gap-3']} aria-hidden="true">
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex flex-col gap-0.5 whitespace-nowrap">
             <span class="text-xs text-text-quiet">Ventas de la semana</span>
             <span class="text-lg font-bold text-text lg:text-title">$248.300</span>
