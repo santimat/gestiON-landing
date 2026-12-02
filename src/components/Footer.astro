@@ -42,13 +42,13 @@ const columns = [
         columns.map((column) => (
           <div class="flex flex-col gap-3">
             <p class="font-semibold">{column.title}</p>
-            <ul class="flex flex-col gap-3">
+            <ul class="-my-2 flex flex-col">
               {column.links.map((link) => (
                 <li>
                   <a
                     href={link.href}
                     {...externalLinkProps(link.href)}
-                    class="opacity-72 transition-opacity hover:opacity-100"
+                    class="block py-2 opacity-72 transition-opacity hover:opacity-100"
                   >
                     {link.label}
                   </a>

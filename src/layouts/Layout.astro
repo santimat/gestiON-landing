@@ -3,9 +3,17 @@ import '@/styles/global.css';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = 'gestiON' } = Astro.props;
+const {
+  title = 'GestiON',
+  description = 'GestiON es el sistema de stock y ventas para comercios: registrá ventas en segundos, controlá tu stock con alertas automáticas y llevá la cuenta corriente de tus clientes.',
+} = Astro.props;
+
+// Links absolutos para buscadores y vistas previas al compartir (WhatsApp, redes, etc.).
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL('/og-image.jpg', Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +29,22 @@ const { title = 'gestiON' } = Astro.props;
       href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=plein@700&display=swap"
     />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#1d3557" />
+
+    <!-- Vista previa al compartir el link -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="GestiON" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GestiON: dejá el cuaderno de ventas y gestioná tu comercio desde un solo lugar" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Oculta los elementos animados antes del primer pintado (ver global.css).
       // El timeout es un seguro por si el script de animaciones no llega a cargar.

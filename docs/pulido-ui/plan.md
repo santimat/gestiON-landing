@@ -134,10 +134,20 @@ Reglas documentadas en `src/styles/global.css` (`@theme`).
       ticket de venta de Funcionalidades (no se cortaban). Se corrigió con `grid-cols-1` y filas que pueden partirse;
       también el chip "▲ 12% vs. semana pasada" a 320 px. Verificado: sin desborde en 320, 360, 390, 767 y 1440 px.
 
-### Fase 4 — Terminación
-- [ ] A3: objetivos táctiles en mobile.
-- [ ] A4, M1, M2, §3.6: tachado, movimiento, selección, wrapping, números tabulares.
-- [ ] C6: metadatos para compartir.
+### Fase 4 — Terminación ✅ 2026-12-02
+- [x] A3: objetivos táctiles en mobile — menú de 26 → 44 px, "Elegir plan" del header de 36 → 40 px, preguntas del
+      FAQ con al menos 44 px, links del footer de 18 → 36 px. Lo más chico que queda es el logo (33 px), por encima
+      del mínimo de 24 px de WCAG 2.2.
+- [x] A4: la línea del tachado al 50% (`decoration-text-quiet/50`), más suave que el texto.
+- [x] M1: entradas genéricas más cortas y sutiles (0,5 s, 16 px, cascada de 0,08 s; constante `REVEAL` en
+      `animations.ts`). Se mantienen los momentos propios: hero, mockup, barras, pasos y precio.
+- [x] M2: utilidad `press` en `global.css` para botones (opacidad al pasar el mouse + escala 0,97 al presionar,
+      150 ms). Sin escala con "reducir movimiento".
+- [x] §3.6: `::selection` con los colores de la marca, `text-wrap: balance` en títulos y `pretty` en párrafos,
+      `tabular-nums` en los montos y cantidades del mockup de Funcionalidades.
+- [x] C6: `meta description`, canónico, `theme-color`, Open Graph y Twitter card en `Layout.astro`, con `site`
+      definido en `astro.config.mjs`. Imagen para compartir `public/og-image.jpg` (1200 × 630), generada a partir
+      del hero renderizado.
 
 ### Fase 5 — Verificación
 - [ ] Recapturar 1440 × 900 y 390 × 844 y comparar con las capturas de esta carpeta.

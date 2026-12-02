@@ -50,12 +50,22 @@ function initScrollAnimations() {
       });
     }
 
+    // Entradas genéricas: cortas y sutiles (≤ 0,5 s, 16 px), para que no compitan con los
+    // momentos propios de cada sección (hero, mockup, barras, pasos, precio).
+    const REVEAL = { y: 16, duration: 0.5, stagger: 0.08, ease: 'power3.out' };
+
     // Elementos sueltos.
     $('[data-reveal]').forEach((el) => {
       gsap.fromTo(
         el,
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, scrollTrigger: { trigger: el, start: 'top 88%', once: true } },
+        { opacity: 0, y: REVEAL.y },
+        {
+          opacity: 1,
+          y: 0,
+          duration: REVEAL.duration,
+          ease: REVEAL.ease,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        },
       );
     });
 
@@ -64,14 +74,14 @@ function initScrollAnimations() {
       const pop = group.dataset.revealStagger === 'pop';
       gsap.fromTo(
         Array.from(group.children),
-        pop ? { opacity: 0, scale: 0.8, y: 12 } : { opacity: 0, y: 40 },
+        pop ? { opacity: 0, scale: 0.9, y: 8 } : { opacity: 0, y: REVEAL.y },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: pop ? 0.6 : 0.8,
-          ease: pop ? 'back.out(2)' : 'power3.out',
-          stagger: pop ? 0.07 : 0.12,
+          duration: pop ? 0.45 : REVEAL.duration,
+          ease: pop ? 'back.out(1.7)' : REVEAL.ease,
+          stagger: pop ? 0.05 : REVEAL.stagger,
           scrollTrigger: { trigger: group, start: 'top 85%', once: true },
         },
       );
@@ -125,12 +135,12 @@ function initScrollAnimations() {
       if (stats) {
         gsap.fromTo(
           Array.from(stats.children),
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: REVEAL.y },
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
-            stagger: 0.1,
+            duration: REVEAL.duration,
+            stagger: REVEAL.stagger,
             scrollTrigger: { trigger: mockup, start: 'top 60%', once: true },
           },
         );
@@ -167,8 +177,8 @@ function initScrollAnimations() {
       if (text) {
         tl.fromTo(
           Array.from(text.children),
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 },
+          { opacity: 0, y: REVEAL.y },
+          { opacity: 1, y: 0, duration: REVEAL.duration, stagger: REVEAL.stagger },
           0.2,
         );
       }

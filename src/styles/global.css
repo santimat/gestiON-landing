@@ -93,6 +93,43 @@ html.js-anim
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--color-page);
   }
+
+  /* Selección de texto con los colores de la marca. */
+  ::selection {
+    background-color: var(--color-text);
+    color: var(--color-page);
+  }
+
+  /* Títulos con líneas parejas y párrafos sin una palabra sola en la última línea. */
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  :is(p, li, blockquote, figcaption) {
+    text-wrap: pretty;
+  }
+}
+
+/*
+ * `press`: respuesta al presionar botones y links con forma de botón. Se achica un poco
+ * mientras se mantiene apretado (100–150 ms), además del cambio de opacidad al pasar el mouse.
+ * Con "reducir movimiento" no hay escala.
+ */
+@utility press {
+  transition-property: opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+
+  &:hover {
+    opacity: 0.9;
+  }
+  &:active {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: 1;
+    }
+  }
 }
 
 /* Scroll suave al navegar con los links internos (#funciones, #precios, ...),

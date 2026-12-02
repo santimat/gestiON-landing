@@ -63,20 +63,20 @@ const links = [
     <div class="flex items-center gap-3.5">
       <a
         href="#precios"
-        class="rounded-control bg-accent px-3.5 py-2 text-sm font-bold text-on-accent transition-opacity hover:opacity-90 lg:px-5 lg:py-[11px] lg:text-base"
+        class="rounded-control bg-accent px-3.5 py-2.5 text-sm font-bold text-on-accent press lg:px-5 lg:py-[11px] lg:text-base"
       >
         {PLAN_CTA_LABEL}
       </a>
       <button
         id="menu-toggle"
         type="button"
-        class="size-[26px] cursor-pointer text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:hidden"
+        class="-mr-[9px] flex size-11 cursor-pointer items-center justify-center text-on-accent transition-colors duration-200 group-data-scrolled:text-text lg:hidden"
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
         <span
-          class="block size-full bg-current"
+          class="block size-[26px] bg-current"
           style={`mask: url(${menuIcon.src}) center / contain no-repeat; -webkit-mask: url(${menuIcon.src}) center / contain no-repeat;`}
         ></span>
       </button>

@@ -94,7 +94,7 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
           <div class="flex items-center justify-between">
             <div class="flex flex-col gap-0.5">
               <span class="text-xs text-text-quiet">Total</span>
-              <span class="text-title font-bold text-text">$15.660</span>
+              <span class="text-title font-bold text-text tabular-nums">$15.660</span>
             </div>
             <span class="rounded-control bg-accent px-[22px] py-2.5 text-sm font-bold text-on-accent">Cobrar</span>
           </div>
@@ -117,7 +117,7 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
           stockRows.map((row) => (
             <div class="flex items-center gap-2">
               <span class="flex-1 text-sm font-medium text-text">{row.name}</span>
-              <span class="text-xs whitespace-nowrap text-text-quiet">{row.qty}</span>
+              <span class="text-xs whitespace-nowrap text-text-quiet tabular-nums">{row.qty}</span>
               <span class:list={[pill, row.pill]}>{row.status}</span>
             </div>
           ))
@@ -159,7 +159,7 @@ const pill = 'rounded-pill px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex flex-col gap-0.5 whitespace-nowrap">
             <span class="text-xs text-text-quiet">Ventas de la semana</span>
-            <span class="text-lg font-bold text-text lg:text-title">$248.300</span>
+            <span class="text-lg font-bold text-text tabular-nums lg:text-title">$248.300</span>
           </div>
           <span class:list={[pill, 'border border-line text-text']}>▲ 12% vs. semana pasada</span>
         </div>

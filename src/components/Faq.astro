@@ -69,7 +69,7 @@ const maskStyle = (src: string) =>
           <a
             href={CONTACT_URL}
             {...externalLinkProps(CONTACT_URL)}
-            class="flex items-center gap-2 rounded-control bg-text px-5 py-3 text-base font-semibold text-on-accent transition-opacity hover:opacity-90 lg:bg-accent"
+            class="flex items-center gap-2 rounded-control bg-text px-5 py-3 text-base font-semibold text-on-accent press lg:bg-accent"
           >
             <img src={messageIcon.src} width="18" height="18" alt="" />
             Hacer una consulta
@@ -88,7 +88,7 @@ const maskStyle = (src: string) =>
             open={i === 0}
             class="group rounded-card border border-line bg-page py-5 pr-5 pl-6 transition-colors duration-300 open:border-text data-closing:border-line!"
           >
-            <summary class="flex cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden">
               <span class="flex-1 text-lg leading-[1.4] font-semibold text-text">{faq.question}</span>
               <span
                 class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-page text-text transition-[background-color,border-color,color,rotate] duration-300 group-open:rotate-180 group-open:border-text group-open:bg-text group-open:text-on-accent group-data-closing:rotate-0! group-data-closing:border-line! group-data-closing:bg-page! group-data-closing:text-text!"
